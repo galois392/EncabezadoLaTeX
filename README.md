@@ -1,4 +1,4 @@
-\# Plantilla LaTeX #
+## Plantilla LaTeX
 
 
 
@@ -10,17 +10,17 @@ Que se encuentra en la carpeta
 
 
 
-\## Archivos
+## Archivos
 
 * &#x20;`.gitignore` 
-* .LateX\_logo.png (se modifica con el `\\includegraphics`) 
+* .LateX\_logo.png (se modifica con el `\includegraphics`) 
 * `README.md `
 * `teoremas.tex`
 * `LaTeX\_logo.png`
 
 
 
-\##Como se compila
+## Como se compila
 
 
 
@@ -28,18 +28,12 @@ en la terminal cualquiera (si no ser usa un IDE para LaTeX o OverLeaf)
 
 
 
-\## En CMD
+## En CMD
 
 
 
 ```bat
-
-
-
 * pdflatex teoremas.tex
-
-
-
 ```
 
 
