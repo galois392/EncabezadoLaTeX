@@ -13,7 +13,7 @@ Que se encuentra en la carpeta
 ## Archivos
 
 * &#x20;`.gitignore` 
-* .LateX\_logo.png (se modifica con el `\includegraphics`) 
+* `.LateX\_logo.png` (se modifica con el `\includegraphics`) 
 * `README.md `
 * `teoremas.tex`
 * `LaTeX\_logo.png`
