@@ -1,0 +1,112 @@
+%preambulo
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=2cm]{geometry}
+\usepackage[spanish]{babel}
+\usepackage{enumitem} %
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+
+%Apartado para los teoremas y los lemas
+\tcbuselibrary{theorems, breakable}
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+
+%Modificar los valores para obtener el color deseado sobre la planilla principal
+\definecolor{azulubb}{RGB}{0,0,0} %Color negro de ejemplo
+\AddToShipoutPictureBG{ %Se repite en el fondo de todas las paginas (reutilizable)
+	\AtPageLowerLeft{ %Se toma como origen en la esquina superior izquierda
+		\put(\LenToUnit{0.5cm},\LenToUnit{0.5\paperheight}){
+			\rotatebox{90}{\makebox[0pt]{\itshape
+				%Para modificar el nombre del lateral izquierdo
+				Departamento de Matematica}}
+		}
+	} %Tener cuidado con las llaves en esta parte
+}
+
+%Se define una preconfiguracion para las cajas de las definiciones
+\newtcbtheorem[use counter=theorem]{definicion}{Definición}{
+	%Se define el porcentaje de color (indica por ejemplo 5% azul del fondo)
+	colback=blue!5,
+	colframe=blue!60!black, % 60% (azul) 40% (negro)
+	fonttitle=\bfseries, %El titulo sera en negrita
+	breakable %Permite dividir la caja entre paginas
+}{def}
+
+%Inicio del documento
+\begin{document}
+	
+	%Aca basicamente nuestro encabezado se divide en 2 minipages cada una con sus dimensiones y espaciado
+	\begin{minipage}{0.18\textwidth}
+		%En el caso de la imagen en la esquina superior izquierda
+		\includegraphics[height=1cm]{LaTeX_logo.png} %Modificar ese valor por la imagen que necesita (conveniente en formato .png)
+	\end{minipage}
+	\begin{minipage}{0.58\textwidth}
+		%En el caso de el texto central (Aca usamos el color que definimos en el inicio)
+		\centering %Centramos (*** Tener cuidado con el centrado, asegurar que este dentro de un begin o entorno que sea independiente***)
+		{\color{azulubb}\large \bfseries *Nombre Institucion o Universidad*} \\ [1pt]
+	\end{minipage}
+	\vspace{4pt} %Espaciado vertical de 4 puntos elegir a su favor jeje
+	
+	\noindent\rule{\textwidth}{0.6pt} %Tercer punto, esto \noindent\rule genera una \linea horizontal de grosor 0.6
+	
+	%Aca comenzamos con el doc en si 
+	\begin{center}
+		{\large \textbf{TEOREMAS CONVERGENCIA}}
+	\end{center}
+	\vspace{0.1cm}
+	
+	% === SECCION 1 ===
+	\section{Preliminares}
+	
+	%Aca las cajas como ya las creamos, tambien generamos nuestro propio entorno 
+	%Para esta seccion y la siguiente se hara una introduccion al modelo de convergencia uniforme y puntual (***no hacer caso al rigor matematico de la presentacion, solo para fines informativos jeje***)
+	\begin{definicion}{Convergencia puntual}{puntual}
+		%*** (Buena practica) las formulas largas usar doble barra invertiad y corchetes ****
+		Sea $f_n : A \to \mathbb{R}$ una sucesion de funciones y $f : A \to \mathbb{R}$. Decimos que $f_n$ converge puntalmente a a $f$ en $A$ si
+		% N puede depender de x y de epsilon
+		\[\forall x \in A, \forall \varepsilon > 0, \exists N \in N, \forall n \geq N: |f_n(x) - f(x)| < \varepsilon\]
+	\end{definicion}
+	\vspace{0.2cm}
+	
+	\begin{definicion}{Convergencia uniforme}{uniforme}
+		Sea $f_n : A \to \mathbb{R}$ una sucesión de funciones. Decimos que $f_n \to f$ uniformemente en $A$ si	
+		% N depende solo de epsilon y sirve para todo x
+		\[\forall \varepsilon > 0 \, \exists N \in \mathbb{N} \, \forall n \geq N \, \forall x \in A \, : \, |f_n(x) - f(x)| < \varepsilon\]
+	\end{definicion}
+	
+	\begin{lemma}
+		Si $f_n \to f$ uniformemente y cada $f_n$ es continua, entonces $f$ es continua.
+	\end{lemma}
+	\vspace{0.2cm}
+	
+	% *** Demostracion por el argumento de epsilon ***
+	\begin{proof} %Aca como incluimos la libreria amsthm para las pruebas ya esta predefinido el formato
+		Sean $x_0 \in A$ y $\varepsilon>0$. Por convergencia uniforme, existe $N$ tal que
+		$|f_N(x)-f(x)|<\varepsilon/3$ para todo $x\in A$. Como $f_N$ es continua en $x_0$,
+		existe $\delta>0$ tal que, si $x\in A$ y $|x-x_0|<\delta$, entonces
+		$|f_N(x)-f_N(x_0)|<\varepsilon/3$. Para tales $x$,
+		\[
+		|f(x)-f(x_0)| \leq |f(x)-f_N(x)| + |f_N(x)-f_N(x_0)| + |f_N(x_0)-f(x_0)| < \varepsilon.
+		\]
+	\end{proof}
+	% === SECCION 2 ===
+	\section{Resultado principal}
+	
+	\begin{definicion}{Convergencia uniforme serie}{serie}
+		La serie $\sum f_k$ converge uniformemente en $A$ si la sucesion de sumas parciales ($S_n$) converge uniformemente en $A$
+		\[\sum f_k \text{ Converge unif. en A} \Leftrightarrow (S_n) \text{ Converge unif. en A}\]
+	\end{definicion}
+	
+	%Por ultimo tenemos el teorema que lo definimos al inicio tambien
+	% Test M de Weierstrass
+	\begin{theorem}
+		Supongamos que $|f_n(x)| \leq M_n$ para todo $x \in A$ y todo n, y que $\sum M_n < \infty$. Entonces $\sum f_n$ converge uniformemente 
+		\[\sup_{x\in A} \left| \sum_{k=n+1}^{\infty} f_k(x)\right| \leq \sum_{k=n+1}^{\infty}M_k \underset{n\to\infty}{\longrightarrow} 0 \]
+	\end{theorem}
+	
+	
+\end{document}
