@@ -33,7 +33,7 @@ en la terminal cualquiera (si no ser usa un IDE para LaTeX o OverLeaf)
 
 
 ```bat
-* pdflatex teoremas.tex
+ pdflatex teoremas.tex
 ```
 
 
